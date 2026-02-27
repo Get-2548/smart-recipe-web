@@ -24,3 +24,66 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* =============================================
+   🔥 ส่วนที่เพิ่มใหม่สำหรับระบบการพิมพ์ (Print)
+   ============================================= */
+
+@media print {
+  /* 1. ซ่อนปุ่มและส่วนที่ไม่ต้องการให้แสดงในกระดาษ */
+  .no-print, 
+  button, 
+  a[href="/"], 
+  .flex.gap-3,
+  .flex.flex-wrap.gap-2,
+  .flex.flex-wrap.justify-between.items-center.mb-6.gap-4 {
+    display: none !important;
+  }
+
+  /* 2. ล้างค่าพื้นหลังและสีตัวอักษรให้เหมาะกับกระดาษขาว */
+  :root {
+    --background: #ffffff !important;
+    --foreground: #000000 !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 3. จัดการให้รูปภาพและสีสันยังคงแสดงผล (สำหรับ Chrome/Safari/Edge) */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 4. ตั้งค่าหน้ากระดาษ */
+  @page {
+    margin: 1.5cm; /* เว้นระยะขอบกระดาษ */
+  }
+
+  /* 5. ขยายเนื้อหาหลักให้เต็มความกว้างกระดาษ */
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .max-w-4xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important; /* เอาเงาออกตอนพิมพ์ */
+    border: none !important;     /* เอาขอบออกตอนพิมพ์ถ้าต้องการ */
+  }
+
+  /* 6. ปรับขนาดตัวอักษรให้พอดีกับกระดาษ */
+  h1 {
+    font-size: 28pt !important;
+    margin-bottom: 10pt !important;
+  }
+
+  .text-xl, .text-lg {
+    font-size: 12pt !important;
+  }
+}
